@@ -1,0 +1,303 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #0b0f19;
+  --color-cyber-darker: #05070c;
+  --color-cyber-slate: #131b2e;
+  --color-cyber-card: #0d1324;
+  --color-cyber-border: #1e294b;
+  --color-cyber-green: #00f0ff; /* Neon cyan alternative for high-tech HUD */
+  --color-cyber-green-glow: rgba(0, 240, 255, 0.4);
+  --color-cyber-accent: #10b981; /* Emerald green accent */
+  --color-cyber-amber: #f59e0b;
+  --color-cyber-red: #ff3b3b;
+  --color-cyber-blue: #3b82f6;
+  
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-bg);
+    color: #f1f5f9;
+    font-family: var(--font-inter);
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scanline Terminal Effect */
+.terminal-glow {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+}
+
+.terminal-border-glow {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.terminal-warning-glow {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+.terminal-danger-glow {
+  border-color: rgba(255, 59, 59, 0.4);
+  box-shadow: 0 0 15px rgba(255, 59, 59, 0.2);
+}
+
+/* Glassmorphism card */
+.glassmorphic-card {
+  background: rgba(13, 19, 36, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 75, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glassmorphic-card:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.05);
+}
+
+/* Cybernetic corners */
+.cyber-corners {
+  position: relative;
+}
+.cyber-corners::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--color-cyber-green);
+  border-left: 2px solid var(--color-cyber-green);
+  pointer-events: none;
+  z-index: 10;
+}
+.cyber-corners::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--color-cyber-green);
+  border-right: 2px solid var(--color-cyber-green);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Cyber grid background pattern */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Custom animated scanner line */
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 100%;
+    opacity: 0.3;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.8;
+  }
+}
+
+.scanner-line {
+  position: absolute;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, var(--color-cyber-green), transparent);
+  box-shadow: 0 0 15px var(--color-cyber-green-glow);
+  animation: scan 6s linear infinite;
+  z-index: 10;
+}
+
+/* Sonar radar pulse animation */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  animation: radar-pulse 4s infinite cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+/* Sonar radar sweep animation */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.radar-sweep-line {
+  transform-origin: 50% 50%;
+  animation: radar-sweep 8s linear infinite;
+}
+
+/* Pulse alerts */
+@keyframes pulse-glow-emerald-kf {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    border-color: rgba(16, 185, 129, 0.7);
+  }
+}
+.pulse-glow-emerald {
+  animation: pulse-glow-emerald-kf 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow-amber-kf {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+    border-color: rgba(245, 158, 11, 0.7);
+  }
+}
+.pulse-glow-amber {
+  animation: pulse-glow-amber-kf 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow-red-kf {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 59, 59, 0.2);
+    border-color: rgba(255, 59, 59, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 59, 59, 0.5);
+    border-color: rgba(255, 59, 59, 0.7);
+  }
+}
+.pulse-glow-red {
+  animation: pulse-glow-red-kf 2s infinite ease-in-out;
+}
+
+/* Custom Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-green);
+  box-shadow: 0 0 8px var(--color-cyber-green-glow);
+}
+
+/* Map sizing and dark mode override styling */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-cyber-border);
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(13, 19, 36, 0.9) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 6px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(13, 19, 36, 0.9) !important;
+  border-left: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3) !important;
+}
+
+/* Print CSS override for PDF exports */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: Arial, sans-serif !important;
+  }
+  
+  .no-print,
+  button,
+  nav,
+  aside,
+  .drag-drop-zone,
+  .leaflet-container,
+  video,
+  input,
+  .scanner-line {
+    display: none !important;
+  }
+  
+  .print-page-break {
+    page-break-after: always;
+  }
+
+  .print-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-header {
+    border-bottom: 3px double #000;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  
+  th, td {
+    border: 1px solid #ddd !important;
+    padding: 8px !important;
+    color: black !important;
+    background: white !important;
+    font-size: 11px !important;
+  }
+  
+  h1, h2, h3 {
+    color: black !important;
+  }
+}
+

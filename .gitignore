@@ -1,0 +1,15 @@
+# Node modules
+frontend/node_modules/
+frontend/dist/
+
+# Python virtual environment
+backend/venv/
+backend/__pycache__/
+backend/**/*.pyc
+
+# Local log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
